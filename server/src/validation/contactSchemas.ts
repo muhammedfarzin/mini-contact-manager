@@ -5,7 +5,10 @@ const createContactBodySchema = z.object({
     .string({ error: "First name is required" })
     .min(1, "First name is required"),
   lastName: z.string().optional(),
-  email: z.email("Not a valid email").optional(),
+  email: z.preprocess(
+    (val) => (typeof val === "string" && val.trim() === "" ? undefined : val),
+    z.email("Not a valid email").optional()
+  ),
   phone: z.string().optional(),
 });
 

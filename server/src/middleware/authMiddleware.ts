@@ -13,14 +13,12 @@ declare global {
 
 const protect = asyncHandler(
   async (req: Request, res: Response, next: NextFunction) => {
+    const authHeader = req.headers.authorization;
     let token;
 
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer")
-    ) {
+    if (authHeader && authHeader.startsWith("Bearer")) {
       try {
-        token = req.headers.authorization.split(" ")[1];
+        token = authHeader.split(" ")[1];
 
         // Verify token
         const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as {

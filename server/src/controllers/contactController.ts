@@ -30,7 +30,10 @@ export const getContacts = asyncHandler(async (req, res) => {
     throw new Error("Unauthorized");
   }
 
-  const contacts = await Contact.find({ user: req.user.id });
+  const contacts = await Contact.find({ user: req.user.id }).sort({
+    firstName: 1,
+    lastName: 1,
+  });
 
   res.status(200).json(contacts);
 });
